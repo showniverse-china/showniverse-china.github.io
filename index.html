@@ -29,6 +29,8 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .bad{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 24px}
 .bad h1{margin:0;font-size:20px;font-weight:700}
 .bad p{margin:0;font-size:14px;line-height:1.6;color:#6B7684;word-break:keep-all}
+.sf{display:flex;gap:8px;margin-top:14px}.sf input{height:44px;width:200px;border:1px solid #D1D6DB;border-radius:10px;padding:0 12px;font-size:15px}.sf button{height:44px;padding:0 18px;border:0;border-radius:10px;background:#FF2442;color:#fff;font-weight:700;font-size:15px}
+.sl{display:flex;flex-direction:column;gap:10px;margin-top:14px;width:240px}.sl a{display:block;height:48px;line-height:48px;border-radius:12px;background:#191F28;color:#fff;text-decoration:none;font-weight:700;font-size:15px}.sm{font-size:13px!important;color:#8B95A1!important;min-height:18px}
 .load{min-height:60vh;display:flex;align-items:center;justify-content:center;font-size:14px;color:#8B95A1}
 
 /* v34 휴대폰 = 피그마 확정 시안. 다른 판 규칙보다 뒤에 붙고, .phone.f34 안에서만 쓴다 */
@@ -128,6 +130,19 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .phone.f34 .pfill{font-size:13px}
 @media (max-width:430px){.phone.f34 .fhello h3{font-size:28px}.phone.f34 .fms{gap:6px}.phone.f34 .fm{width:auto;flex:1;min-width:0}.phone.f34 .fm strong,.phone.f34 .ffol strong{font-size:19px;letter-spacing:-.02em}.phone.f34 .fgh b{font-size:16px}}
 
+/* A안 묶음 칸 (①조회수 누적 + ③올라간 영상 수) — F34 의 .fcard 세로 배치를 이기도록 F34 뒤에 둔다 */
+.phone.f34 .fcombo{flex-direction:row;align-items:stretch;gap:0;padding:20px 8px}
+.phone.f34 .fcx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 8px}
+.phone.f34 .fcx+.fcx{border-left:1px solid #EEF0F3}
+.phone.f34 .fcx small{font-size:13px;line-height:18px;color:#66717F;white-space:nowrap}
+.phone.f34 .fcx strong{font-size:24px;line-height:31px;font-weight:800;color:#18202B;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone.f34 .fcx strong i{font-style:normal;font-size:15px;font-weight:700;margin-left:3px;color:#18202B}
+.phone.f34 .fcx p{margin:0;font-size:12px;line-height:17px;color:#8B95A1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* 「보드 안」 줄 (--extras-place board): 팔로워 칸(.ffol)과 같은 모양 두 칸을 나란히 */
+.phone.f34 .fxrow{display:flex;justify-content:space-around;gap:6px}
+.phone.f34 .fxrow .ffol{flex:1 1 0;min-width:0}
+.phone.f34 .fxrow .ffol strong{white-space:nowrap}
+.phone.f34 .fxrow .ffol strong i{font-style:normal;font-size:16px;font-weight:600;margin-left:2px}
 /* 닉네임: 기간·배지는 줄지 않고, 닉네임만 남는 폭에서 말줄임 */
 .phone.f34 .fmeta{flex-wrap:nowrap;min-width:0}
 .phone.f34 .fper,.phone.f34 .fbadge{flex:none;white-space:nowrap}
@@ -146,13 +161,31 @@ function bad(){app.innerHTML='';var b=el('div','bad');b.appendChild(el('h1','', 
 function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 var h=String(location.hash||'').replace(/^#/,''),m=/^([A-Za-z0-9_-]{8,40})\.([A-Za-z0-9_-]{43})$/.exec(h);
 var S=window.crypto&&window.crypto.subtle;
-if(!m||!S){bad();return}
+window.addEventListener('hashchange',function(){location.reload()});
+if(!S){bad();return}
+if(!m){staff();return}
 var key;try{key=b64u(m[2]);if(key.length!==32)throw 0}catch(e){bad();return}
 fetch('d/'+m[1]+'.bin',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
 .then(function(buf){var u=new Uint8Array(buf);if(u.length<29)throw 0;
   return S.importKey('raw',key,'AES-GCM',false,['decrypt']).then(function(k){return S.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))})})
 .then(function(pt){return JSON.parse(new TextDecoder().decode(pt))})
 .then(draw).catch(bad);
+/* 팀 확인용 (2026-12-16 가을님): 링크 없이 열면 내부 비밀번호 칸. staff.json(관리자 화면과 같은 비번·같은 방식으로 잠근 크리에이터 링크 목록)을 풀어 이름 버튼을 보여 준다. staff.json 이 없으면 예전처럼 안내만 */
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function staff(){fetch('staff.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(B){
+  app.innerHTML='';var b=el('div','bad');b.appendChild(el('h1','','링크를 다시 확인해 주세요'));
+  b.appendChild(el('p','','크리에이터분은 받으신 링크로 열어 주세요.'));
+  var f=el('form','sf');var i=el('input');i.type='password';i.placeholder='팀 비밀번호';i.autocomplete='current-password';
+  var go=el('button','','열기');go.type='submit';var msg=el('p','sm','');f.appendChild(i);f.appendChild(go);b.appendChild(f);b.appendChild(msg);app.appendChild(b);
+  f.onsubmit=function(e){e.preventDefault();msg.textContent='';
+    S.importKey('raw',new TextEncoder().encode(i.value),'PBKDF2',false,['deriveBits'])
+    .then(function(base){return S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64d(B.s),iterations:B.it},base,256)})
+    .then(function(bits){return S.importKey('raw',bits,'AES-GCM',false,['decrypt'])})
+    .then(function(k){return S.decrypt({name:'AES-GCM',iv:b64d(B.iv)},k,b64d(B.ct))})
+    .then(function(pt){var L=JSON.parse(new TextDecoder().decode(pt)).list||[];var w=el('div','sl');
+      L.forEach(function(x){var a=el('a','',x.n+' 화면 보기');a.href='#'+x.f;w.appendChild(a)});f.replaceWith(w);msg.textContent='팀 확인용 · 크리에이터에게는 각자 링크를 보내요'})
+    .catch(function(){msg.textContent='비밀번호가 맞지 않아요'})}
+}).catch(bad)}
 /* 본문 HTML 은 생성기가 v34 칸 함수로 만들어(글자는 전부 이스케이프) 잠근 것이다. 여기서는 그대로 붙인다 */
 function draw(D){
   if(!D||typeof D.html!=='string')throw 0;
