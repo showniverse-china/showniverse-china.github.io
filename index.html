@@ -24,18 +24,12 @@ body,button{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacS
 .fbadge{background:#FF2442;color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:2px 5px;line-height:1.2}
 .fxid{color:#8B95A1}
 .fstale{margin:-10px 10px 0;padding:8px 0 0;border-top:1px solid #E5E8EB;font-size:12px;line-height:1.5;color:#8B95A1}
-.fseg{display:flex;gap:4px;background:#ECEEF1;border-radius:10px;padding:3px;align-self:flex-start;margin:0 0 -12px 0}
-.fseg button{border:0;background:transparent;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;color:#6B7684;cursor:pointer;line-height:1.3}
-.fseg button[aria-pressed="true"]{background:#fff;color:#18202B}
 .fcard{background:#fff;border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:20px}
 .fgrp{padding:24px 16px;gap:44px}
 .fboard{padding:20px}
 .fbt{display:flex;flex-direction:column;gap:4px;line-height:19px}
 .fbt b{font-size:16px;font-weight:600;color:#18202B}
 .fbt small{font-size:14px;color:#66717F}
-.fview{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#F5F6F8;border-radius:12px;padding:10px 14px;font-size:14px;color:#66717F}
-.fview b{font-size:16px;font-weight:700;color:#18202B;font-variant-numeric:tabular-nums}
-.fview small{font-size:12px;color:#8B95A1;white-space:nowrap}
 .fms{display:flex;justify-content:space-between;gap:6px}
 .fm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
 .fm strong{font-size:24px;line-height:31px;font-weight:600;color:#18202B;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -73,27 +67,22 @@ body,button{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacS
 .fbs span{display:inline-flex;align-items:center;gap:6px}
 .fbs b{font-size:15px;font-weight:700;color:#191F28;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fap{font-size:13px;color:#8B95A1;font-weight:700}
-.chart svg{display:block;width:100%;height:auto}
-.chart .ax{font-size:10px;fill:#8B95A1}
-.chart .gl{stroke:#F0F2F5;stroke-width:1}
-.chart .ln{fill:none;stroke:#FF2442;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
-.chart .dot{fill:#FF2442}
-.chart .bar{fill:#FF2442}
-.chart .bar.dim{fill:#FFC4CE}
-.chart .bv{font-size:10px;fill:#4E5968;font-weight:600}
-.fgap{margin:6px 0 0;font-size:11px;line-height:1.4;color:#8B95A1}
-.fvnote{margin:-12px 0 0;font-size:12px;line-height:1.4;color:#8B95A1}
-.fcap{font-size:12px;color:#8B95A1;line-height:1.5;margin:0}
-.fchh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.fchh .fseg{margin:0;align-self:auto}
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .vid{display:flex;flex-direction:column;gap:5px;text-decoration:none;color:inherit;min-width:0}
 .vid .th{aspect-ratio:9/16;border-radius:10px;background:#E3E8ED;overflow:hidden}
 .vid .th img{width:100%;height:100%;object-fit:cover;display:block}
 .vid b{font-size:13px;font-weight:700;color:#191F28;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:3px}
 .vid span{font-size:11px;color:#8B95A1}
+.fbig{gap:8px}
+.fbig small{font-size:14px;color:#66717F}
+.fbig strong{font-size:22px;line-height:1.4;font-weight:700;color:#191F28;letter-spacing:-.02em;word-break:keep-all}
+.fbig em{font-style:normal;color:#FF2442}
+.fbig p{margin:0;font-size:13px;color:#8B95A1}
 .more{border:0;background:#F2F4F6;border-radius:10px;padding:11px 0;font-size:14px;font-weight:600;color:#4E5968;cursor:pointer;width:100%}
 .fcm{display:flex;flex-direction:column;gap:12px}
+.fgrp > .fcm{margin-top:-22px}
+.fcm h5{margin:0;font-size:16px;line-height:24px;font-weight:600;color:#FF2442}
+.fcm small{font-size:12px;line-height:20px;color:#8B95A1}
 .fq{background:#F5F6F8;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .fq p{margin:0;font-size:14px;line-height:20px;font-weight:500;color:#18202B;word-break:keep-all;overflow-wrap:anywhere}
 .fq small{font-size:12px;line-height:18px;color:#8B95A1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -144,9 +133,9 @@ function seg(labels,onpick){var s=el('div','fseg'),bs=labels.map(function(l,i){v
   function pick(i){bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(i===j))});onpick(i)}s.pick=pick;return s}
 
 function draw(D){
+  /* v3 (가을님 12/16): 피그마 1271:61 순서 그대로, 누적 숫자만. 링크 없음 */
   app.innerHTML='';
   document.title=D.name+' · 쇼니버스 차이나';
-  // 1. 머리 · 인사
   var hd=el('div','fhd');hd.appendChild(el('b','','SHOWNIVERSE CHINA'));hd.appendChild(el('span','','샤오홍슈 · '+D.kind));app.appendChild(hd);
   var he=el('div','fhello'),h3=el('h3');
   if(D.lay==='A'){
@@ -160,112 +149,64 @@ function draw(D){
   mt.appendChild(el('span','fbadge','小红书'));if(D.xid)mt.appendChild(el('span','fxid','@'+D.xid));he.appendChild(mt);app.appendChild(he);
   if(D.stale)app.appendChild(el('div','fstale','숫자 수집이 지연되고 있어요 (마지막 기준 '+md(D.last_day)+')'));
 
-  // 2·3. 이번 주 / 이번 달 + 반응 카드
-  var bd=card('fboard'),bt=el('div','fbt'),btb=el('b'),bts=el('small');bt.appendChild(btb);bt.appendChild(bts);bd.appendChild(bt);
-  var vw=el('div','fview'),ms=el('div','fms'),fol=el('div','ffol');bd.appendChild(vw);bd.appendChild(ms);
-  if(D.followers!=null){bd.appendChild(el('hr','fhr'));bd.appendChild(fol)}
-  var hot=D.lay==='B'&&D.tot.shares?'shares':D.headline;
-  function board(i){var key=i?'month':'week',P=D.periods[key];
-    btb.textContent=(i?'이번 달':'이번 주')+'에 이런 반응이 쌓였어요';
-    bts.textContent=P?(md(P.from)+' – '+md(P.to)+' 동안 늘어난 숫자'+(P.last<P.to?' · '+md(P.last)+'까지 집계':'')):'이 기간 숫자가 아직 없어요';
-    vw.innerHTML='';vw.appendChild(document.createTextNode('조회수 '));var vb=el('b','',P&&P.views!=null?'+'+fmt(P.views):'집계 전');vw.appendChild(vb);
-    vw.appendChild(el('small','','지금까지 '+fmt(D.tot.views)));
-    ms.innerHTML='';[['likes','좋아요','like22'],['shares','공유','share22'],['saves','저장','collect22']].forEach(function(x){
-      var c=el('div','fm');c.appendChild(ic(x[2],22));var v=P?P[x[0]]:null;
-      c.appendChild(el('strong',v==null?'na':(x[0]===hot?'hot':''),v==null?'집계 전':fmt(v)));c.appendChild(el('small','',x[1]));
-      c.appendChild(el('i','','지금까지 '+fmt(D.tot[x[0]])));ms.appendChild(c)});
-    fol.innerHTML='';fol.appendChild(el('small','','팔로워'));var fs=el('strong','',fmt(D.followers));
-    var fp=P?P.fans:null;if(fp!=null&&fp>0){fs.appendChild(document.createTextNode(' '));fs.appendChild(el('em','','+'+fmt(fp)))}
-    fol.appendChild(fs);if(fp==null)fol.appendChild(el('i','',(i?'이번 달':'이번 주')+' 증가는 아직 집계 전이에요'))}
-  var sg=seg(['이번 주','이번 달'],board);app.appendChild(sg);app.appendChild(bd);sg.pick(0);
+  var X=D.extras||[];
+  function man(v){return v>=10000?(Math.round(v/1000)/10).toFixed(1).replace(/\.0$/,'')+'만':fmt(v)}
+  function bigc(no,lab,parts){var c=card('fbig');c.setAttribute('data-extra',no);c.appendChild(el('small','',lab));var s=el('strong');
+    parts.forEach(function(x){s.appendChild(x[1]?el('em','',x[0]):x[0]==='\n'?el('br'):document.createTextNode(x[0]))});c.appendChild(s);return c}
+  // 추가 ① 조회수 누적 (누적 반응 카드 바로 위)
+  if(X.indexOf(1)>=0&&D.tot.views!=null){var c1=bigc('1','내 영상 조회수 누적',[['지금까지 '],[man(D.tot.views),1],[' 번 봤어요']]);
+    c1.appendChild(el('p','',fmt(D.tot.views)+'회 · '+md(D.last_day)+' 기준'));app.appendChild(c1)}
+  // 전체 반응 (누적)
+  var bd=card('fboard'),bt=el('div','fbt');bt.appendChild(el('b','','전체 영상에 이런 반응이 쌓였어요'));bt.appendChild(el('small','','첫 게시 이후 누적 반응'));bd.appendChild(bt);
+  var ms=el('div','fms'),hot=D.lay==='B'&&D.tot.shares?'shares':D.headline;
+  [['likes','좋아요','like22'],['shares','공유','share22'],['saves','저장','collect22']].forEach(function(x){
+    var c=el('div','fm');c.appendChild(ic(x[2],22));c.appendChild(el('strong',x[0]===hot?'hot':'',fmt(D.tot[x[0]])));c.appendChild(el('small','',x[1]));ms.appendChild(c)});
+  bd.appendChild(ms);
+  if(D.followers!=null){bd.appendChild(el('hr','fhr'));var fol=el('div','ffol');fol.appendChild(el('small','','팔로워'));var fs=el('strong','',fmt(D.followers));
+    if(D.fol_plus){fs.appendChild(document.createTextNode(' '));fs.appendChild(el('em','','+'+fmt(D.fol_plus)))}fol.appendChild(fs);bd.appendChild(fol)}
+  app.appendChild(bd);
+  // 추가 ③ 첫 업로드부터 올라간 영상 수 (누적 반응 카드 다음). B안은 인사 문장에 이미 편수가 있어 안 넣는다
+  if(X.indexOf(3)>=0&&D.lay!=='B'){var fp=D.first_post.split('-');
+    app.appendChild(bigc('3','중국에 올라간 영상',[[(+fp[1])+'/'+(+fp[2])+'부터 영상 '],[D.nvid+'편',1],['이'],['\n'],['중국에 올라갔어요']]))}
 
-  // 4. 조회수 흐름
-  var c2=card(),chh=el('div','fchh');chh.appendChild(el('h4','fh','조회수 흐름'));c2.appendChild(chh);
-  var ch=el('div','chart'),cap=el('p','fcap');c2.appendChild(ch);c2.appendChild(cap);
-  var sg2=seg(['누적','주간'],function(i){i?bars():line()});chh.appendChild(sg2);app.appendChild(c2);sg2.pick(0);
-
-  // 5·6. 반응 좋은 영상 TOP 5 + 돋보인 영상
+  // TOP 5 + 돋보인 영상 + 댓글 (한 카드)
   var g=card('fgrp'),any=false;
-  if(D.top5&&D.top5.length){any=true;var s5=el('div','fsec'),hh=el('h4','fh','반응 좋은 영상 TOP '+D.top5.length+' · 좋아요');s5.appendChild(hh);
+  if(D.top5&&D.top5.length){any=true;var s5=el('div','fsec');s5.appendChild(el('h4','fh','반응 좋은 영상 TOP '+D.top5.length+' · 좋아요'));
     var tb=el('div','ftbs'),mx=Math.max(D.top5[0].likes,1);
     D.top5.forEach(function(t,i){var r=el('div','ftb'+(i?'':' f1')),rr=el('div','ftbr');rr.appendChild(el('span','',t.t));rr.appendChild(el('b','',fmt(t.likes)));
       var tr=el('div','ftrk'),bi=el('i');bi.style.width=(t.likes/mx*100).toFixed(1)+'%';tr.appendChild(bi);r.appendChild(rr);r.appendChild(tr);tb.appendChild(r)});
     s5.appendChild(tb);g.appendChild(s5)}
   if(D.best){any=true;var B=D.best,sb=el('div','fsec b');sb.appendChild(el('h4','fh','이번에는 이 영상이 돋보였어요'));
-    var row=el(B.url?'a':'div','fbest');if(B.url){row.href=B.url;row.target='_blank';row.rel='noopener noreferrer'}
-    var th=el('div','fth');if(B.img){var im=new Image();im.alt='';im.src=B.img;th.appendChild(im)}else{var nt=el('span','fnoth');nt.innerHTML='썸네일<br>준비 중';th.appendChild(nt)}
+    var row=el('div','fbest'),th=el('div','fth');
+    if(B.img){var im=new Image();im.alt='';im.src=B.img;th.appendChild(im)}else{var nt=el('span','fnoth');nt.innerHTML='썸네일<br>준비 중';th.appendChild(nt)}
     row.appendChild(th);var bi2=el('div','fbi'),tt=el('div','fbtt');tt.appendChild(el('b','',B.t));if(B.zh){var z=el('span','fzh',B.zh);z.lang='zh-CN';tt.appendChild(z)}
     bi2.appendChild(tt);var st=el('div','fbs');
     [['like16',B.likes,1],['collect16',B.saves,1],['share16',B.shares,0]].forEach(function(x){if(!x[2]&&!x[1])return;var sp=el('span');sp.appendChild(ic(x[0],16));var b=el('b');
       if(x[2])approx(x[1],b);else{b.appendChild(document.createTextNode(fmt(x[1])+' '));b.appendChild(el('span','fap','회'))}sp.appendChild(b);st.appendChild(sp)});
     bi2.appendChild(st);row.appendChild(bi2);sb.appendChild(row);g.appendChild(sb)}
+  if(D.comments.length){any=true;var cm=el('div','fcm');cm.appendChild(el('h5','',D.cm_best&&D.best?'이 영상에는 이런 댓글이 달렸어요':'중국 시청자 댓글이에요'));
+    D.comments.forEach(function(q){var b=el('div','fq');b.appendChild(el('p','','“'+q.t+'”'));cm.appendChild(b)});
+    cm.appendChild(el('small','','중국어 댓글을 한국어로 옮긴 문장이에요'));g.appendChild(cm)}
   if(any)app.appendChild(g);
 
-  // 7. 내 영상
-  var c3=card(),h7=el('h4','fh','내 영상');h7.appendChild(el('small','',D.videos.length+'편'));c3.appendChild(h7);
-  if(D.videos.some(function(v){return v.url}))c3.appendChild(el('p','fvnote','누르면 레드노트(샤오홍슈) 앱에서 열려요'));
-  var vg=el('div','vids');c3.appendChild(vg);var shown=0,more=el('button','more','더 보기');more.type='button';
-  function addV(k){D.videos.slice(shown,shown+k).forEach(function(v){
-    var a=el(v.url?'a':'div','vid');if(v.url){a.href=v.url;a.target='_blank';a.rel='noopener noreferrer'}
-    var th=el('div','th');if(v.img){var im=new Image();im.alt='';im.src=v.img;th.appendChild(im)}
-    a.appendChild(th);a.appendChild(el('b','',v.views==null?'조회수 —':'조회 '+fmt(v.views)));a.appendChild(el('span','',v.d?md(v.d):''));vg.appendChild(a)});
-    shown+=k;if(shown>=D.videos.length&&more.parentNode)more.remove()}
-  more.onclick=function(){addV(12)};
-  if(D.videos.length){addV(12);if(shown<D.videos.length)c3.appendChild(more)}else c3.appendChild(el('p','fcap','아직 올라간 영상이 없어요'));
-  app.appendChild(c3);
-
-  // 8. 댓글 (번역 문장만, 쓴 사람 정보 없음)
-  if(D.comments.length){var c4=card(),cm=el('div','fcm');cm.appendChild(el('h4','fh','이런 댓글이 달렸어요'));
-    D.comments.forEach(function(q){var b=el('div','fq');b.appendChild(el('p','','“'+q.t+'”'));b.appendChild(el('small','',(q.best?'돋보인 영상 · ':'')+q.v));cm.appendChild(b)});
-    cm.appendChild(el('p','fcap','중국어 댓글을 한국어로 옮긴 문장이에요.'));c4.appendChild(cm);app.appendChild(c4)}
-
-  // 9. 다음 목표
+  // 다음 목표
   if(D.goal){var c5=card('fgoal'),gh=el('div','fgh'),p=D.followers/D.goal.target*100;gh.appendChild(el('b','','다음 목표는 '+fmt(D.goal.target)+'명이에요'));
     gh.appendChild(el('span','',Math.round(p)+'%'));c5.appendChild(gh);var br=el('div','fbar'),bi3=el('i');bi3.style.width=Math.min(100,p).toFixed(1)+'%';br.appendChild(bi3);c5.appendChild(br);
     c5.appendChild(el('p','',fmt(D.followers)+' / '+fmt(D.goal.target)+'명 · '+fmt(D.goal.remaining)+'명 남았어요'));app.appendChild(c5)}
 
-  // 10. 바닥글
+  // 내 영상 (피그마에 없음 · 누르지 않는 칸. 유지 여부는 가을님 결정 대기)
+  if(X.indexOf(8)>=0&&D.videos.length){var c3=card(),h7=el('h4','fh','내 영상');h7.appendChild(el('small','',D.videos.length+'편'));c3.appendChild(h7);
+    var vg=el('div','vids');c3.appendChild(vg);var shown=0,more=el('button','more','더 보기');more.type='button';
+    var addV=function(k){D.videos.slice(shown,shown+k).forEach(function(v){var a=el('div','vid'),th=el('div','th');
+      if(v.img){var im=new Image();im.alt='';im.src=v.img;th.appendChild(im)}
+      a.appendChild(th);a.appendChild(el('b','',v.views==null?'조회수 —':'조회 '+fmt(v.views)));a.appendChild(el('span','',v.d?md(v.d):''));vg.appendChild(a)});
+      shown+=k;if(shown>=D.videos.length&&more.parentNode)more.remove()};
+    more.onclick=function(){addV(12)};addV(12);if(shown<D.videos.length)c3.appendChild(more);c3.setAttribute('data-extra','8');app.appendChild(c3)}
+
+  // 바닥글
   var ft=el('div','fft'),at=D.asof.split('T'),y=at[0].split('-');
   ft.appendChild(el('b','',y[0]+'.'+y[1]+'.'+y[2]+' '+at[1]+' KST 기준'));
-  var sm=el('small');sm.appendChild(document.createTextNode('공개 지표는 어림값 포함'));sm.appendChild(el('br'));
-  sm.appendChild(document.createTextNode('이 링크는 '+D.name+'님만 볼 수 있게 만든 주소예요. 다른 분께 전달하지 말아 주세요.'));ft.appendChild(sm);app.appendChild(ft);
-
-  // 그래프
-  function nice(v){if(v<=0)return 4;var r=v/4,p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p*4}
-  function sv(t,a,txt){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
-  function frame(W,H,L,T,R,Bm,ymax){var s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img'});
-    for(var i=0;i<=4;i++){var y=T+(H-T-Bm)*(1-i/4);s.appendChild(sv('line',{x1:L,x2:W-R,y1:y,y2:y,'class':'gl'}));
-      s.appendChild(sv('text',{x:L-6,y:y+3,'text-anchor':'end','class':'ax'},shortN(ymax*i/4)))}return s}
-  function line(){ch.innerHTML='';var P=D.cum,W=340,H=210,L=40,T=12,R=10,Bm=24;
-    var vals=P.map(function(p){return p[1]}).filter(function(v){return v!=null});
-    if(!vals.length){cap.textContent='아직 그릴 숫자가 없어요';return}
-    var ymax=nice(Math.max.apply(null,vals)),s=frame(W,H,L,T,R,Bm,ymax),n=P.length;
-    function X(i){return L+(W-L-R)*(n<2?0.5:i/(n-1))}function Y(v){return T+(H-T-Bm)*(1-v/ymax)}
-    var d='',pen=false,gaps=0;
-    /* 누적값이라 숫자를 못 모은 날은 앞뒤 점을 곧게 잇는다 (마지막 값 뒤로는 그리지 않는다) */
-    var pts=0;P.forEach(function(p,i){if(p[1]==null){if(pts)gaps++;return}
-      d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1);pen=true;pts++});
-    if(pts===1)s.appendChild(sv('circle',{cx:X(P.findIndex(function(p){return p[1]!=null})),cy:Y(vals[0]),r:2.4,'class':'dot'}));
-    s.appendChild(sv('path',{d:d,'class':'ln'}));
-    var last=-1;P.forEach(function(p,i){if(p[1]!=null)last=i});
-    s.appendChild(sv('circle',{cx:X(last),cy:Y(P[last][1]),r:3.5,'class':'dot'}));
-    [0,Math.round((n-1)/2),n-1].forEach(function(i,j){s.appendChild(sv('text',{x:X(i),y:H-6,'text-anchor':j===0?'start':j===2?'end':'middle','class':'ax'},md(P[i][0])))});
-    s.setAttribute('aria-label','누적 조회수 선 그래프');ch.appendChild(s);
-    var ng=P.slice(0,last+1).some(function(p,i){return p[1]==null&&P.slice(0,i).some(function(q){return q[1]!=null})});
-    if(ng)ch.appendChild(el('p','fgap','숫자를 못 모은 날은 앞뒤를 이어 그렸어요'));
-    cap.textContent='내 영상 조회수를 모두 더한 값이에요. 마지막 '+fmt(P[last][1])+'회 ('+md(P[last][0])+')'}
-  function bars(){ch.innerHTML='';var P=D.weeks,W=340,H=210,L=40,T=16,R=10,Bm=24;
-    var vals=P.map(function(p){return p[2]}).filter(function(v){return v!=null});
-    if(!vals.length){cap.textContent='아직 그릴 숫자가 없어요';return}
-    var ymax=nice(Math.max.apply(null,vals)),s=frame(W,H,L,T,R,Bm,ymax),n=P.length,bw=(W-L-R)/n;
-    P.forEach(function(p,i){var cx=L+bw*i+bw/2;
-      s.appendChild(sv('text',{x:cx,y:H-6,'text-anchor':'middle','class':'ax'},md(p[0])+'~'));
-      if(p[2]==null){s.appendChild(sv('text',{x:cx,y:H-Bm-6,'text-anchor':'middle','class':'ax'},'숫자 없음'));return}
-      var y=T+(H-T-Bm)*(1-Math.max(p[2],0)/ymax),w=Math.min(36,bw*.6);
-      s.appendChild(sv('rect',{x:cx-w/2,y:y,width:w,height:Math.max(H-Bm-y,1),rx:4,'class':'bar'+(i===n-1?'':' dim')}));
-      s.appendChild(sv('text',{x:cx,y:y-4,'text-anchor':'middle','class':'bv'},shortN(p[2])))});
-    s.setAttribute('aria-label','주간 조회수 막대 그래프');ch.appendChild(s);
-    cap.textContent='7일씩 묶어 그 주에 늘어난 조회수예요. 맨 오른쪽이 이번 주예요.'}
+  ft.appendChild(el('small','','이 링크는 '+D.name+'님만 볼 수 있어요. 공개 지표는 어림값 포함'));app.appendChild(ft);
 }
 })();
 </script></body></html>
